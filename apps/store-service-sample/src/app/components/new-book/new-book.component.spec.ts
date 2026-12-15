@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { getStoreServiceMock, provideStoreServiceMock, StoreServiceMock } from '@ngxp/store-service/testing';
-import { getBook } from 'apps/store-service-sample/src/test/books';
+import { getBook } from '../../../test/books';
 import { BookStoreService } from '../../shared/books/book-store.service';
 import { NewBookComponent } from './new-book.component';
 

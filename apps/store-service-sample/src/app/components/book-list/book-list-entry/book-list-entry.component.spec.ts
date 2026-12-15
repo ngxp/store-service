@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { getBook } from 'apps/store-service-sample/src/test/books';
+import { getBook } from '../../../../test/books';
 import { BookListEntryComponent } from './book-list-entry.component';
 
 

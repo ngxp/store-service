@@ -1,6 +1,7 @@
 import { createAction, createSelector, props } from "@ngrx/store";
 import { BehaviorSubject, Observable } from "rxjs";
-import { Dispatcher, Selector, StoreService } from "../../../src/lib/store-service";
+import { StoreService } from "../../../src/lib/store-service";
+import type { Dispatcher, Selector } from "../../../src/lib/store-service";
 import { Dispatch, Observe, Select, dispatch, observe, select } from "../../../src/lib/store-service.annotations";
 import { createStoreServiceMock } from "./store-service-mock";
 

@@ -1,7 +1,7 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
-import { getBook } from 'apps/store-service-sample/src/test/books';
+import { getBook } from '../../../test/books';
 import { cold } from 'jest-marbles';
 import { BehaviorSubject } from 'rxjs';
 import {

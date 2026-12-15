@@ -1,5 +1,5 @@
 import { Actions } from '@ngrx/effects';
-import { getBooks } from 'apps/store-service-sample/src/test/books';
+import { getBooks } from '../../../test/books';
 import { cold } from 'jest-marbles';
 import { of } from 'rxjs';
 import { BookService } from '../../shared/books/book.service';
