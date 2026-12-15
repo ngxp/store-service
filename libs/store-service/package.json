@@ -26,16 +26,14 @@
         "url": "https://github.com/ngxp/store-service/issues"
     },
     "license": "MIT",
-    "version": "21.0.0",
+    "version": "22.0.0",
     "dependencies": {
         "tslib": "^2.6.0"
     },
     "peerDependencies": {
-        "@angular/platform-browser-dynamic": "^21.0.0",
-        "@angular/common": "^21.0.0",
-        "@angular/core": "^21.0.0",
-        "@ngrx/effects": "^21.0.0",
-        "@ngrx/store": "^21.0.0",
+        "@angular/core": "^22.0.0",
+        "@ngrx/effects": "^22.0.0",
+        "@ngrx/store": "^22.0.0",
         "rxjs": "^6.6.0 || ^7.0.0"
     }
 }

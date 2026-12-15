@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, takeWhile, filter } from 'rxjs/operators';
 import { BookStoreService } from '../../shared/books/book-store.service';
@@ -8,6 +8,7 @@ import { Book } from '../../shared/books/book.model';
     selector: 'nss-book-list',
     templateUrl: './book-list.component.html',
     styleUrls: ['./book-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BookListComponent implements OnDestroy {

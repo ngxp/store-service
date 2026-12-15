@@ -1,5 +1,5 @@
-import { getBook, getBooks } from 'apps/store-service-sample/src/test/books';
-import { getState } from 'apps/store-service-sample/src/test/state';
+import { getBook, getBooks } from '../../../test/books';
+import { getState } from '../../../test/state';
 import { Book } from '../../shared/books/book.model';
 import { addBookAction, booksLoadedAction } from './books.actions';
 import { bookReducer, BookState } from './books.reducer';

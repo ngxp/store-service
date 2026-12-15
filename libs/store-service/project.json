@@ -9,6 +9,7 @@
         "build": {
             "executor": "@nx/angular:package",
             "outputs": ["{workspaceRoot}/dist/libs/store-service"],
+            "defaultConfiguration": "production",
             "options": {
                 "project": "libs/store-service/ng-package.json",
                 "tsConfig": "libs/store-service/tsconfig.lib.json"
@@ -18,19 +19,7 @@
                     "tsConfig": "libs/store-service/tsconfig.lib.prod.json"
                 },
                 "development": {}
-            },
-            "defaultConfiguration": "production"
-        },
-        "test": {
-            "executor": "@nx/jest:jest",
-            "outputs": ["{workspaceRoot}/coverage/libs/store-service"],
-            "options": {
-                "jestConfig": "libs/store-service/jest.config.ts",
-                "tsConfig": "libs/store-service/tsconfig.spec.json"
             }
-        },
-        "lint": {
-            "executor": "@nx/eslint:lint"
         }
     }
 }

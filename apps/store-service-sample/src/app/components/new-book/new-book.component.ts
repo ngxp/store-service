@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BookStoreService } from '../../shared/books/book-store.service';
 import { Book } from '../../shared/books/book.model';
 
@@ -6,6 +6,7 @@ import { Book } from '../../shared/books/book.model';
     selector: 'nss-new-book',
     templateUrl: './new-book.component.html',
     styleUrls: ['./new-book.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewBookComponent {

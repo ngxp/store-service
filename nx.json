@@ -8,7 +8,7 @@
             "style": "scss",
             "linter": "eslint",
             "unitTestRunner": "jest",
-            "e2eTestRunner": "cypress"
+            "e2eTestRunner": "none"
         },
         "@nx/angular:library": {
             "linter": "eslint",
@@ -33,12 +33,6 @@
             },
             "service": {
                 "type": "service"
-            },
-            "scam": {
-                "type": "component"
-            },
-            "scam-directive": {
-                "type": "directive"
             },
             "guard": {
                 "typeSeparator": "."
@@ -88,34 +82,45 @@
             "inputs": ["production", "^production"],
             "cache": true
         },
-        "@nx/jest:jest": {
-            "inputs": [
-                "default",
-                "^production",
-                "{workspaceRoot}/jest.preset.js"
-            ],
-            "cache": true,
-            "options": {
-                "passWithNoTests": true
-            },
-            "configurations": {
-                "ci": {
-                    "ci": true,
-                    "codeCoverage": true
+        "lint": [
+            {
+                "filter": {
+                    "plugin": "@nx/eslint/plugin"
+                },
+                "inputs": [
+                    "default",
+                    "^default",
+                    "{workspaceRoot}/eslint.config.*",
+                    "{workspaceRoot}/tools/eslint-rules/**/*",
+                    {
+                        "externalDependencies": ["eslint"]
+                    }
+                ]
+            }
+        ],
+        "test": [
+            {
+                "filter": {
+                    "plugin": "@nx/jest/plugin"
+                },
+                "configurations": {
+                    "ci": {
+                        "ci": true,
+                        "coverage": true
+                    }
+                },
+                "options": {
+                    "passWithNoTests": true
                 }
             }
-        },
-        "@nx/eslint:lint": {
-            "inputs": ["default", "{workspaceRoot}/.eslintrc.json"],
-            "cache": true
-        }
+        ]
     },
     "namedInputs": {
         "default": ["{projectRoot}/**/*", "sharedGlobals"],
         "sharedGlobals": [],
         "production": [
             "default",
-            "!{projectRoot}/.eslintrc.json",
+            "!{projectRoot}/eslint.config.*",
             "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
             "!{projectRoot}/tsconfig.spec.json",
             "!{projectRoot}/jest.config.[jt]s",
@@ -125,5 +130,23 @@
     "parallel": 1,
     "useInferencePlugins": false,
     "defaultBase": "master",
-    "analytics": false
+    "analytics": false,
+    "affected": {
+        "legacy": true
+    },
+    "plugins": [
+        {
+            "plugin": "@nx/eslint/plugin",
+            "options": {
+                "cwd": "workspaceRoot",
+                "targetName": "lint"
+            }
+        },
+        {
+            "plugin": "@nx/jest/plugin",
+            "options": {
+                "targetName": "test"
+            }
+        }
+    ]
 }

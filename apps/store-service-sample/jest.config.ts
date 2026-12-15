@@ -13,7 +13,8 @@ export default {
             },
         ],
     },
-    transformIgnorePatterns: ['node_modules/(?!.*.mjs$)'],
+    // @faker-js/faker is ESM-only (.js files), so it must be transformed too.
+    transformIgnorePatterns: ['node_modules/(?!(.*\\.mjs$|@faker-js/))'],
     snapshotSerializers: [
         'jest-preset-angular/build/serializers/no-ng-attributes',
         'jest-preset-angular/build/serializers/ng-snapshot',

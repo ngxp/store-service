@@ -3,17 +3,18 @@
     "$schema": "../../node_modules/nx/schemas/project-schema.json",
     "projectType": "application",
     "sourceRoot": "apps/store-service-sample/src",
-    "prefix": "ngxp",
+    "prefix": "nss",
     "tags": [],
     "targets": {
         "build": {
-            "executor": "@angular-devkit/build-angular:browser",
+            "executor": "@angular/build:application",
             "outputs": ["{options.outputPath}"],
+            "defaultConfiguration": "production",
             "options": {
                 "outputPath": "dist/apps/store-service-sample",
                 "index": "apps/store-service-sample/src/index.html",
-                "main": "apps/store-service-sample/src/main.ts",
-                "polyfills": "apps/store-service-sample/src/polyfills.ts",
+                "browser": "apps/store-service-sample/src/main.ts",
+                "polyfills": ["apps/store-service-sample/src/polyfills.ts"],
                 "tsConfig": "apps/store-service-sample/tsconfig.app.json",
                 "inlineStyleLanguage": "scss",
                 "assets": [
@@ -46,18 +47,16 @@
                     "outputHashing": "all"
                 },
                 "development": {
-                    "buildOptimizer": false,
                     "optimization": false,
-                    "vendorChunk": true,
                     "extractLicenses": false,
-                    "sourceMap": true,
-                    "namedChunks": true
+                    "sourceMap": true
                 }
-            },
-            "defaultConfiguration": "production"
+            }
         },
         "serve": {
-            "executor": "@angular-devkit/build-angular:dev-server",
+            "executor": "@angular/build:dev-server",
+            "defaultConfiguration": "development",
+            "continuous": true,
             "configurations": {
                 "production": {
                     "buildTarget": "store-service-sample:build:production"
@@ -66,24 +65,14 @@
                     "buildTarget": "store-service-sample:build:development"
                 }
             },
-            "defaultConfiguration": "development",
-            "continuous": true
+            "readyWhen": {
+                "signal": true
+            }
         },
         "extract-i18n": {
             "executor": "@angular-devkit/build-angular:extract-i18n",
             "options": {
                 "buildTarget": "store-service-sample:build"
-            }
-        },
-        "lint": {
-            "executor": "@nx/eslint:lint"
-        },
-        "test": {
-            "executor": "@nx/jest:jest",
-            "outputs": ["{workspaceRoot}/coverage/apps/store-service-sample"],
-            "options": {
-                "jestConfig": "apps/store-service-sample/jest.config.ts",
-                "tsConfig": "apps/store-service-sample/tsconfig.spec.json"
             }
         }
     }
